@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KopeeMeet{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap">
+    
+    <style>
+        :root {
+            --coffee-bg: #F3E3D3;
+            --coffee-dark: #2C1810;
+            --coffee-accent: #8B5A2B;
+            --coffee-soft: #D9BBA0;
+            --coffee-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--coffee-bg);
+            color: var(--coffee-dark);
+        }
+
+        .brand-font { 
+            font-family: 'Playfair Display', serif; 
+        }
+
+        .kopee-card {
+            background: var(--coffee-white);
+            border-radius: 16px;
+            border: 1px solid rgba(139, 90, 43, 0.12);
+            box-shadow: 0 4px 15px rgba(44, 24, 16, 0.04);
+            transition: transform 0.2s;
+        }
+
+        .kopee-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-coffee {
+            background-color: var(--coffee-dark);
+            color: var(--coffee-bg);
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-coffee:hover {
+            background-color: var(--coffee-accent);
+            color: white;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--coffee-dark);
+            color: var(--coffee-bg);
+        }
+
+        .nav-pills .nav-link {
+            color: var(--coffee-dark);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Public Navbar -->
+    <nav class="navbar navbar-expand-lg py-3" style="background-color: #FAF4EE; border-bottom: 1px solid rgba(139,90,43,0.15);">
+        <div class="container">
+            <a class="navbar-brand brand-font fw-bold fs-3 text-dark" href="{% url 'menu' %}">
+                <i class="fa-solid fa-mug-hot me-2" style="color: var(--coffee-accent);"></i>KopeeMeet
+            </a>
+            <div>
+                <a href="{% url 'login' %}" class="btn btn-outline-dark btn-sm px-3">
+                    <i class="fa-solid fa-user-shield me-1"></i> Staff Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

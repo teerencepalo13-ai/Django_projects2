@@ -1,0 +1,524 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - KopeeMeet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <style>
+        :root {
+            --frame-dark: #3B1E12;
+            --frame-dot: rgba(255, 224, 194, 0.08);
+            --canvas-white: #FFFFFF;
+            --sidebar-dark: #2C1810;
+            --ink-dark: #2C1810;
+            --ink-muted: #7C6E65;
+            --card-light: #F7F5F2;
+            --card-beige-hover: #E4BE9B;
+            --coffee-accent: #8B5A2B;
+            --coffee-soft: #D9BBA0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--frame-dark);
+            background-image: radial-gradient(var(--frame-dot) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            color: var(--ink-dark);
+            min-height: 100vh;
+            padding: 1.5rem 0.75rem 3rem;
+        }
+
+        .dashboard-shell {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: var(--canvas-white);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 760px;
+        }
+
+        .kopee-sidebar {
+            background-color: var(--sidebar-dark);
+            color: #FFFFFF;
+            padding: 2rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-brand i {
+            font-size: 1.85rem;
+            color: var(--card-beige-hover);
+            margin-bottom: 0.45rem;
+        }
+
+        .sidebar-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.45rem;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.72rem 1rem;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: rgba(228, 190, 155, 0.16);
+            color: #FFFFFF;
+        }
+
+        .sidebar-link.active {
+            background-color: var(--coffee-accent);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .sidebar-logout-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.72rem 1rem;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-align: left;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sidebar-logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #FFFFFF;
+        }
+
+        .dashboard-main {
+            position: relative;
+            background-color: #FCFBF9;
+            padding: 2rem 2.25rem;
+            overflow: hidden;
+        }
+
+        .watermark-brand {
+            position: absolute;
+            top: 48px;
+            right: -24px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: rgba(44, 24, 16, 0.04);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .dashboard-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink-dark);
+            margin: 0;
+        }
+
+        .btn-kopee-primary {
+            background-color: var(--ink-dark);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 0.6rem 1.1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-kopee-primary:hover {
+            background-color: var(--coffee-accent);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .panel-card {
+            background-color: var(--canvas-white);
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem;
+            border: 1px solid #EFEAE4;
+            box-shadow: 0 8px 24px rgba(44, 24, 16, 0.04);
+        }
+
+        .kopee-table thead th {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            border-bottom: 1px solid #EFEAE4;
+            padding-bottom: 0.7rem;
+        }
+
+        .kopee-table tbody tr:hover {
+            background-color: rgba(228, 190, 155, 0.16);
+        }
+
+        .kopee-table tbody td {
+            vertical-align: middle;
+            border-bottom: 1px solid #F5F1EC;
+            padding: 0.8rem 0.6rem;
+            font-size: 0.86rem;
+        }
+
+        .product-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(44, 24, 16, 0.12);
+        }
+
+        .product-thumb-fallback {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background-color: var(--card-light);
+            color: var(--coffee-accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid var(--coffee-soft);
+            background-color: #FAF6F0;
+            color: var(--ink-dark);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--coffee-accent);
+            box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.14);
+            background-color: #FFFFFF;
+        }
+
+        .modal-content {
+            border-radius: 16px;
+            border: 1px solid rgba(139, 90, 43, 0.18);
+        }
+
+        @media (max-width: 991.98px) {
+            .dashboard-shell {
+                grid-template-columns: 1fr;
+                border-radius: 20px;
+            }
+            .dashboard-main {
+                padding: 1.5rem 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="kopee-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-mug-hot d-block"></i>
+                <h2 class="sidebar-brand-name">KopeeMeet</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{% url 'dashboard' %}" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'inventory' %}" class="sidebar-link active">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="{% url 'sales_log' %}" class="sidebar-link">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Sales Log</span>
+                </a>
+                <a href="{% url 'home' %}" class="sidebar-link">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Public Menu</span>
+                </a>
+            </nav>
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="sidebar-logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Log Out</span>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Main Inventory Content -->
+    <main class="dashboard-main">
+        <div class="watermark-brand" aria-hidden="true">KopeeMeet</div>
+
+        <div class="dashboard-content">
+            <div class="page-header-bar">
+                <div>
+                    <span class="text-uppercase small fw-bold" style="letter-spacing: 0.12em; color: var(--coffee-accent);">Stock &amp; Menu Catalog</span>
+                    <h1 class="page-heading mt-1">Inventory Management</h1>
+                </div>
+
+                <button type="button" class="btn-kopee-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="fa-solid fa-plus me-1"></i> Add Product
+                </button>
+            </div>
+
+            {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show rounded-3 py-2 px-3 small" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="panel-card">
+                <div class="table-responsive">
+                    <table class="table kopee-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        {% if product.image_url %}
+                                            {% if "http" in product.image_url %}
+                                                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-thumb">
+                                            {% else %}
+                                                <img src="{% static product.image_url %}" alt="{{ product.name }}" class="product-thumb">
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="product-thumb-fallback"><i class="fa-solid fa-mug-hot"></i></span>
+                                        {% endif %}
+                                        <div>
+                                            <div class="fw-semibold">{{ product.name }}</div>
+                                            {% if product.description %}
+                                            <div class="small text-muted text-truncate" style="max-width: 240px;">{{ product.description }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ product.category.name|default:"Uncategorized" }}</td>
+                                <td class="fw-semibold">₱{{ product.price|floatformat:2 }}</td>
+                                <td class="fw-semibold">{{ product.stock_quantity }}</td>
+                                <td>
+                                    {% if product.stock_quantity <= 0 %}
+                                        <span class="badge bg-danger text-white">Out of Stock</span>
+                                    {% elif product.stock_quantity <= 5 %}
+                                        <span class="badge bg-warning text-dark">Low Stock</span>
+                                    {% else %}
+                                        <span class="badge bg-success-subtle text-success">In Stock</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-dark rounded-2 me-1"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editProductModal-{{ product.id }}">
+                                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                                    </button>
+                                    <form method="POST" action="{% url 'delete_product' product.id %}" class="d-inline" onsubmit="return confirm('Delete {{ product.name|escapejs }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-2">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-muted text-center py-4">No products found in inventory.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addProductModalLabel" style="font-family: 'Playfair Display', serif;">Add Menu Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST" action="{% url 'add_product' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">PRODUCT NAME</label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g. Spanish Latte" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-secondary">CATEGORY</label>
+                            <select name="category" class="form-select" required>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-secondary">PRICE (₱)</label>
+                            <input type="number" step="0.01" min="0" name="price" class="form-control" placeholder="120.00" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-5">
+                            <label class="form-label small fw-bold text-secondary">STOCK QUANTITY</label>
+                            <input type="number" min="0" name="stock_quantity" class="form-control" value="20" required>
+                        </div>
+                        <div class="col-sm-7">
+                            <label class="form-label small fw-bold text-secondary">IMAGE URL OR STATIC PATH</label>
+                            <input type="text" name="image_url" class="form-control" placeholder="https://... or images/latte.jpg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold text-secondary">DESCRIPTION</label>
+                        <textarea name="description" rows="2" class="form-control" placeholder="Short description shown on the menu card"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-kopee-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Product Modals -->
+{% for product in products %}
+<div class="modal fade" id="editProductModal-{{ product.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" style="font-family: 'Playfair Display', serif;">Edit {{ product.name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST" action="{% url 'edit_product' product.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">PRODUCT NAME</label>
+                        <input type="text" name="name" class="form-control" value="{{ product.name }}" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-secondary">CATEGORY</label>
+                            <select name="category" class="form-select" required>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if product.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-secondary">PRICE (₱)</label>
+                            <input type="number" step="0.01" min="0" name="price" class="form-control" value="{{ product.price }}" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-5">
+                            <label class="form-label small fw-bold text-secondary">STOCK QUANTITY</label>
+                            <input type="number" min="0" name="stock_quantity" class="form-control" value="{{ product.stock_quantity }}" required>
+                        </div>
+                        <div class="col-sm-7">
+                            <label class="form-label small fw-bold text-secondary">IMAGE URL OR STATIC PATH</label>
+                            <input type="text" name="image_url" class="form-control" value="{{ product.image_url|default:'' }}">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold text-secondary">DESCRIPTION</label>
+                        <textarea name="description" rows="2" class="form-control">{{ product.description|default:'' }}</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-kopee-primary">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

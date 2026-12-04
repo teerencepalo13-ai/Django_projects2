@@ -1,0 +1,845 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - KopeeMeet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <style>
+        :root {
+            --frame-dark: #3B1E12;
+            --frame-dot: rgba(255, 224, 194, 0.08);
+            --canvas-white: #FFFFFF;
+            --ink-dark: #2C1810;
+            --ink-muted: #7C6E65;
+            --card-light: #F7F5F2;
+            --card-beige-hover: #E4BE9B;
+            --card-brown-hover: #8B5A2B;
+            --coffee-accent: #8B5A2B;
+            --coffee-soft: #D9BBA0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--frame-dark);
+            background-image: radial-gradient(var(--frame-dot) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            color: var(--ink-dark);
+            min-height: 100vh;
+            padding: 1.5rem 0.75rem 3rem;
+        }
+
+        .editorial-shell {
+            position: relative;
+            max-width: 1180px;
+            margin: 0 auto;
+            background-color: var(--canvas-white);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            padding: 1.5rem 2.25rem 3.5rem;
+        }
+
+        .watermark-brand {
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(4.5rem, 15vw, 11.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: rgba(44, 24, 16, 0.045);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .top-nav {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--ink-dark);
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .nav-links-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .nav-links-group a {
+            color: var(--ink-dark);
+            text-decoration: none;
+        }
+
+        .nav-links-group a:hover {
+            color: var(--coffee-accent);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 210px;
+            max-width: 280px;
+            flex: 1 1 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #D8D0C8;
+            background: transparent;
+            padding: 0.35rem 1.75rem 0.35rem 0.25rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-dark);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-bottom-color: var(--ink-dark);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 0.35rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .basket-trigger {
+            background: transparent;
+            border: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.25rem 0.4rem;
+        }
+
+        .category-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1rem 0 3.75rem;
+            border-bottom: 1px solid #EFEAE4;
+            padding-bottom: 0.85rem;
+        }
+
+        .category-pills .nav-link {
+            color: var(--ink-muted);
+            background: transparent;
+            border-radius: 6px;
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .category-pills .nav-link:hover {
+            background-color: var(--card-beige-hover);
+            color: var(--ink-dark);
+        }
+
+        .category-pills .nav-link.active {
+            background-color: var(--ink-dark);
+            color: #FFFFFF;
+        }
+
+        .showcase-card {
+            position: relative;
+            z-index: 1;
+            background-color: var(--card-light);
+            border-radius: 16px;
+            padding: 5.5rem 1.4rem 1.5rem;
+            margin-top: 3.75rem;
+            height: calc(100% - 3.75rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .showcase-card:hover {
+            background-color: var(--card-beige-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(59, 30, 18, 0.14);
+        }
+
+        .showcase-card:hover .showcase-desc {
+            color: #4A3125;
+        }
+
+        .showcase-media-wrap {
+            position: absolute;
+            top: -3.6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 112px;
+            height: 132px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 10px 22px rgba(44, 24, 16, 0.18);
+        }
+
+        .showcase-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            color: var(--coffee-accent);
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(44, 24, 16, 0.1);
+        }
+
+        .showcase-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ink-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .showcase-price {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--ink-dark);
+            margin-bottom: 0.65rem;
+        }
+
+        .showcase-desc {
+            font-size: 0.76rem;
+            line-height: 1.55;
+            color: var(--ink-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .btn-basket {
+            width: 100%;
+            background-color: #FFFFFF;
+            color: var(--ink-dark);
+            border: 1px solid rgba(44, 24, 16, 0.12);
+            border-radius: 8px;
+            padding: 0.55rem 0.9rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .showcase-card:hover .btn-basket:not(:disabled),
+        .btn-basket:hover:not(:disabled) {
+            background-color: var(--ink-dark);
+            color: #FFFFFF;
+            border-color: var(--ink-dark);
+        }
+
+        .btn-basket:disabled {
+            background-color: #E5E0DA;
+            color: #8C8279;
+            cursor: not-allowed;
+        }
+
+        .cafe-note-section {
+            position: relative;
+            z-index: 2;
+            margin-top: 3.5rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid #EFEAE4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        /* Editorial Basket & Delivery Modal Styling */
+        .kopee-modal-shell {
+            background-color: #FCFBF9;
+            border-radius: 24px;
+            border: 1px solid rgba(44, 24, 16, 0.1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            color: var(--ink-dark);
+        }
+
+        .kopee-modal-header {
+            background-color: var(--canvas-white);
+            border-bottom: 1px solid #EFEAE4;
+            padding: 1.35rem 1.75rem 1.15rem;
+            align-items: flex-start;
+        }
+
+        .kopee-modal-kicker {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--coffee-accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .kopee-modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            color: var(--ink-dark);
+            margin: 0;
+        }
+
+        .kopee-modal-body {
+            padding: 1.4rem 1.75rem;
+        }
+
+        .kopee-basket-box {
+            background-color: var(--card-light);
+            border: 1px solid #EDE5DC;
+            border-radius: 18px;
+            padding: 1.15rem 1.35rem;
+        }
+
+        .kopee-section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .kopee-undo-btn {
+            background-color: var(--canvas-white);
+            color: var(--ink-dark);
+            border: 1px solid var(--coffee-soft);
+            border-radius: 999px;
+            padding: 0.28rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .kopee-undo-btn:hover {
+            background-color: var(--card-beige-hover);
+            border-color: var(--coffee-accent);
+            color: var(--ink-dark);
+        }
+
+        .kopee-basket-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #E9E1D7;
+            font-size: 0.9rem;
+            color: var(--ink-dark);
+        }
+
+        .kopee-qty-btn {
+            background-color: var(--canvas-white);
+            color: var(--ink-dark);
+            border: 1px solid var(--coffee-soft);
+            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .kopee-qty-btn:hover {
+            background-color: var(--card-beige-hover);
+            color: var(--ink-dark);
+        }
+
+        .kopee-remove-btn {
+            background-color: var(--canvas-white);
+            color: #9E2A2B;
+            border: 1px solid #E8B4B4;
+            border-radius: 8px;
+            padding: 0.28rem 0.65rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .kopee-remove-btn:hover {
+            background-color: #9E2A2B;
+            border-color: #9E2A2B;
+            color: #FFFFFF;
+        }
+
+        .kopee-basket-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.85rem;
+        }
+
+        .kopee-total-label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ink-dark);
+        }
+
+        .kopee-total-amount {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--coffee-accent);
+        }
+
+        .kopee-field-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 0.68rem 0.9rem;
+            font-size: 0.88rem;
+            border: 1px solid var(--coffee-soft);
+            background-color: #FAF6F0;
+            color: var(--ink-dark);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            background-color: var(--canvas-white);
+            border-color: var(--coffee-accent);
+            box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.14);
+            color: var(--ink-dark);
+        }
+
+        .kopee-modal-footer {
+            background-color: var(--canvas-white);
+            border-top: 1px solid #EFEAE4;
+            padding: 1rem 1.75rem 1.35rem;
+            gap: 0.65rem;
+        }
+
+        .kopee-keep-btn {
+            background-color: var(--card-light);
+            color: var(--ink-dark);
+            border: 1px solid var(--coffee-soft);
+            border-radius: 12px;
+            padding: 0.62rem 1.15rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .kopee-keep-btn:hover {
+            background-color: var(--card-beige-hover);
+            color: var(--ink-dark);
+        }
+
+        .kopee-place-order-btn {
+            background-color: var(--coffee-accent);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 0.65rem 1.35rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(139, 90, 43, 0.24);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .kopee-place-order-btn:hover {
+            background-color: var(--ink-dark);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 767.98px) {
+            .editorial-shell {
+                padding: 1.25rem 1.1rem 2.5rem;
+                border-radius: 20px;
+            }
+            .nav-links-group {
+                gap: 0.9rem;
+            }
+            .kopee-modal-header,
+            .kopee-modal-body,
+            .kopee-modal-footer {
+                padding-left: 1.15rem;
+                padding-right: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="editorial-shell">
+    <div class="watermark-brand" aria-hidden="true">KopeeMeet</div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a href="{% url 'home' %}" class="brand-logo">KopeeMeet</a>
+
+        <nav class="nav-links-group">
+            <a href="#menuCatalog">OUR MENU</a>
+            <a href="#ourCafe">OUR CAFE</a>
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'dashboard' %}">DASHBOARD</a>
+            {% else %}
+                <a href="{% url 'login' %}">STAFF LOGIN</a>
+            {% endif %}
+        </nav>
+
+        <div class="search-box">
+            <input type="search" id="menuSearchInput" placeholder="SEARCH" aria-label="Search menu items">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <button
+            type="button"
+            class="basket-trigger"
+            data-bs-toggle="modal"
+            data-bs-target="#cartCheckoutModal">
+            <span>MY BASKET</span>
+            <span class="badge rounded-pill bg-dark text-white" id="cartCountBadge">0</span>
+        </button>
+    </header>
+
+    {% if messages %}
+    <div class="row justify-content-center mb-3 position-relative" style="z-index: 2;">
+        <div class="col-md-9">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show rounded-3" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Category Filter Strip -->
+    <div class="category-bar" id="menuCatalog">
+        <div>
+            <span class="text-uppercase small fw-bold" style="letter-spacing: 0.12em; color: var(--coffee-accent);">Freshly Crafted</span>
+            <h1 class="h3 fw-bold mb-0 mt-1" style="font-family: 'Playfair Display', serif;">Our Menu</h1>
+        </div>
+
+        <ul class="nav nav-pills category-pills gap-1" id="menuCategoryTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="coffee-tab" data-bs-toggle="pill" data-bs-target="#coffee-pane" type="button" role="tab">
+                    Coffee
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="noncoffee-tab" data-bs-toggle="pill" data-bs-target="#noncoffee-pane" type="button" role="tab">
+                    Non-Coffee
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="snacks-tab" data-bs-toggle="pill" data-bs-target="#snacks-pane" type="button" role="tab">
+                    Snacks
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content position-relative" style="z-index: 2;">
+        <!-- Coffee Tab -->
+        <div class="tab-pane fade show active" id="coffee-pane" role="tabpanel">
+            <div class="row g-4">
+                {% for product in coffee_items %}
+                <div class="col-md-6 col-lg-3 menu-item-col" data-search="{{ product.name|lower }} {{ product.description|default:''|lower }}">
+                    <div class="showcase-card">
+                        <div>
+                            <div class="showcase-media-wrap">
+                                {% if product.image_url %}
+                                    {% if "http" in product.image_url %}
+                                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="showcase-img">
+                                    {% else %}
+                                        <img src="{% static product.image_url %}" alt="{{ product.name }}" class="showcase-img">
+                                    {% endif %}
+                                {% else %}
+                                    <div class="showcase-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="showcase-title">{{ product.name }}</h2>
+                            <div class="showcase-price">₱{{ product.price|floatformat:2 }}</div>
+                            <p class="showcase-desc">{{ product.description|default:"Rich espresso crafted fresh to order with smooth milk and balanced aroma." }}</p>
+                        </div>
+
+                        <form method="POST" action="{% url 'cart_add' product.id %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-basket" {% if product.stock_quantity <= 0 %}disabled{% endif %}>
+                                {% if product.stock_quantity <= 0 %}Out of Stock{% else %}Add to Basket{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5"><p class="text-muted">No coffee items available yet.</p></div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Non-Coffee Tab -->
+        <div class="tab-pane fade" id="noncoffee-pane" role="tabpanel">
+            <div class="row g-4">
+                {% for product in non_coffee_items %}
+                <div class="col-md-6 col-lg-3 menu-item-col" data-search="{{ product.name|lower }} {{ product.description|default:''|lower }}">
+                    <div class="showcase-card">
+                        <div>
+                            <div class="showcase-media-wrap">
+                                {% if product.image_url %}
+                                    {% if "http" in product.image_url %}
+                                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="showcase-img">
+                                    {% else %}
+                                        <img src="{% static product.image_url %}" alt="{{ product.name }}" class="showcase-img">
+                                    {% endif %}
+                                {% else %}
+                                    <div class="showcase-icon"><i class="fa-solid fa-glass-water"></i></div>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="showcase-title">{{ product.name }}</h2>
+                            <div class="showcase-price">₱{{ product.price|floatformat:2 }}</div>
+                            <p class="showcase-desc">{{ product.description|default:"Refreshing handcrafted non-coffee beverage made to order." }}</p>
+                        </div>
+
+                        <form method="POST" action="{% url 'cart_add' product.id %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-basket" {% if product.stock_quantity <= 0 %}disabled{% endif %}>
+                                {% if product.stock_quantity <= 0 %}Out of Stock{% else %}Add to Basket{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5"><p class="text-muted">No non-coffee items available yet.</p></div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Snacks Tab -->
+        <div class="tab-pane fade" id="snacks-pane" role="tabpanel">
+            <div class="row g-4">
+                {% for product in snack_items %}
+                <div class="col-md-6 col-lg-3 menu-item-col" data-search="{{ product.name|lower }} {{ product.description|default:''|lower }}">
+                    <div class="showcase-card">
+                        <div>
+                            <div class="showcase-media-wrap">
+                                {% if product.image_url %}
+                                    {% if "http" in product.image_url %}
+                                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="showcase-img">
+                                    {% else %}
+                                        <img src="{% static product.image_url %}" alt="{{ product.name }}" class="showcase-img">
+                                    {% endif %}
+                                {% else %}
+                                    <div class="showcase-icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="showcase-title">{{ product.name }}</h2>
+                            <div class="showcase-price">₱{{ product.price|floatformat:2 }}</div>
+                            <p class="showcase-desc">{{ product.description|default:"Freshly baked pastry paired for your coffee break." }}</p>
+                        </div>
+
+                        <form method="POST" action="{% url 'cart_add' product.id %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-basket" {% if product.stock_quantity <= 0 %}disabled{% endif %}>
+                                {% if product.stock_quantity <= 0 %}Out of Stock{% else %}Add to Basket{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5"><p class="text-muted">No snacks available yet.</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="cafe-note-section" id="ourCafe">
+        <div>
+            <strong class="text-dark">KopeeMeet Café</strong> &mdash; Handcrafted drinks and warm pastries prepared fresh daily.
+        </div>
+        <div class="small">
+            Open your basket anytime to adjust quantities, undo your last item, or enter delivery details.
+        </div>
+    </footer>
+</div>
+
+<!-- Basket & Combined Order Checkout Modal -->
+<div class="modal fade" id="cartCheckoutModal" tabindex="-1" aria-labelledby="cartCheckoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content kopee-modal-shell">
+            <div class="modal-header kopee-modal-header">
+                <div>
+                    <span class="kopee-modal-kicker">KopeeMeet Order &amp; Delivery</span>
+                    <h5 class="modal-title kopee-modal-title" id="cartCheckoutModalLabel">
+                        Your Basket &amp; Delivery Details
+                    </h5>
+                </div>
+                <button type="button" class="btn-close mt-1" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body kopee-modal-body">
+                <div class="kopee-basket-box mb-4" id="cartSummaryBox">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="kopee-section-eyebrow">Selected Items</span>
+                        <form method="POST" action="{% url 'cart_undo_last' %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn kopee-undo-btn">
+                                <i class="fa-solid fa-rotate-left me-1"></i> Undo Last
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="cartItemsList" class="small text-muted py-1">Your basket is currently empty.</div>
+
+                    <div class="kopee-basket-total-row">
+                        <span class="kopee-total-label">Total</span>
+                        <span class="kopee-total-amount" id="cartTotalAmount">₱0.00</span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{% url 'place_cart_order' %}" id="placeOrderForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="customerNameInput" class="form-label kopee-field-label">Name</label>
+                        <input type="text" name="customer_name" id="customerNameInput" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phoneNumberInput" class="form-label kopee-field-label">Phone Number</label>
+                        <input type="tel" name="phone_number" id="phoneNumberInput" class="form-control" placeholder="e.g. 09XX XXX XXXX" required>
+                    </div>
+
+                    <div class="mb-1">
+                        <label for="deliveryAddressInput" class="form-label kopee-field-label">Where to Deliver</label>
+                        <textarea name="delivery_address" id="deliveryAddressInput" rows="2" class="form-control" placeholder="Enter street, barangay, landmark, or address" required></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer kopee-modal-footer">
+                <button type="button" class="btn kopee-keep-btn" data-bs-dismiss="modal">Keep Shopping</button>
+                <button type="submit" form="placeOrderForm" class="btn kopee-place-order-btn">
+                    <i class="fa-solid fa-check me-1"></i> Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ request.session.cart|default:"{}"|json_script:"session-cart-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const rawCartText = document.getElementById('session-cart-data').textContent;
+    let sessionCart = {};
+    try {
+        const parsed = JSON.parse(rawCartText);
+        sessionCart = typeof parsed === 'string' ? JSON.parse(parsed) : parsed;
+    } catch (e) {
+        sessionCart = {};
+    }
+
+    const csrfToken = document.querySelector('#placeOrderForm input[name="csrfmiddlewaretoken"]')?.value || '';
+    const entries = Object.entries(sessionCart || {});
+    const totalCount = entries.reduce((sum, [, item]) => sum + Number(item.quantity || 0), 0);
+    const totalPrice = entries.reduce((sum, [, item]) => sum + (Number(item.price || 0) * Number(item.quantity || 0)), 0);
+
+    document.getElementById('cartCountBadge').textContent = totalCount;
+    document.getElementById('cartTotalAmount').textContent = '₱' + totalPrice.toFixed(2);
+
+    const listContainer = document.getElementById('cartItemsList');
+    if (entries.length > 0) {
+        listContainer.innerHTML = entries.map(([productId, item]) => {
+            const qty = Number(item.quantity || 0);
+            const price = Number(item.price || 0);
+            const lineTotal = price * qty;
+            return `<div class="kopee-basket-row">
+                <div>
+                    <span class="fw-semibold">${item.name}</span>
+                    <span class="text-muted ms-1">&times; ${qty}</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold">₱${lineTotal.toFixed(2)}</span>
+                    <form method="POST" action="/cart/remove/${productId}/" class="m-0 d-inline">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">
+                        <button type="submit" class="btn kopee-qty-btn" title="Remove one">&minus;</button>
+                    </form>
+                    <form method="POST" action="/cart/remove/${productId}/" class="m-0 d-inline">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">
+                        <input type="hidden" name="remove_all" value="1">
+                        <button type="submit" class="btn kopee-remove-btn" title="Remove item">Remove</button>
+                    </form>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    const searchInput = document.getElementById('menuSearchInput');
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        document.querySelectorAll('.menu-item-col').forEach(col => {
+            const haystack = col.getAttribute('data-search') || '';
+            col.style.display = !query || haystack.includes(query) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

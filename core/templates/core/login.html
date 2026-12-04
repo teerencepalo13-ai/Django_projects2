@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login - KopeeMeet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <style>
+        :root {
+            --frame-dark: #3B1E12;
+            --frame-dot: rgba(255, 224, 194, 0.08);
+            --canvas-white: #FFFFFF;
+            --ink-dark: #2C1810;
+            --ink-muted: #7C6E65;
+            --card-light: #F7F5F2;
+            --card-beige: #E4BE9B;
+            --coffee-accent: #8B5A2B;
+            --coffee-soft: #D9BBA0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--frame-dark);
+            background-image: radial-gradient(var(--frame-dot) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            color: var(--ink-dark);
+            min-height: 100vh;
+            padding: 1.5rem 0.75rem 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-shell {
+            position: relative;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            background-color: var(--canvas-white);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 620px;
+        }
+
+        .brand-panel {
+            position: relative;
+            background-color: var(--card-beige);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            overflow: hidden;
+        }
+
+        .watermark-brand {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: rgba(44, 24, 16, 0.06);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .brand-panel-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .coffee-emblem {
+            font-size: 2.35rem;
+            color: var(--coffee-accent);
+            margin-bottom: 0.9rem;
+        }
+
+        .brand-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(2.25rem, 4vw, 3.1rem);
+            color: var(--ink-dark);
+            line-height: 1.1;
+            margin-bottom: 0.6rem;
+        }
+
+        .brand-tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #4A3125;
+            margin: 0;
+        }
+
+        .form-panel {
+            position: relative;
+            background-color: #FBF8F4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.75rem 2rem;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--canvas-white);
+            border-radius: 20px;
+            padding: 2.25rem 2rem;
+            box-shadow: 0 14px 34px rgba(59, 30, 18, 0.08);
+            border: 1px solid rgba(139, 90, 43, 0.12);
+        }
+
+        .login-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            color: var(--ink-dark);
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            text-align: center;
+            margin-bottom: 1.6rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #4A3125;
+            margin-bottom: 0.45rem;
+        }
+
+        .kopee-input-group {
+            display: flex;
+            align-items: center;
+            background-color: var(--card-light);
+            border: 1px solid var(--coffee-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .kopee-input-group:focus-within {
+            border-color: var(--coffee-accent);
+            box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.14);
+            background-color: var(--canvas-white);
+        }
+
+        .kopee-input-icon {
+            padding: 0 0.85rem;
+            color: var(--coffee-accent);
+            font-size: 0.9rem;
+        }
+
+        .kopee-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0.85rem 0.7rem 0;
+            font-size: 0.9rem;
+            color: var(--ink-dark);
+        }
+
+        .kopee-input:focus {
+            outline: none;
+        }
+
+        .btn-signin {
+            width: 100%;
+            background-color: var(--ink-dark);
+            color: var(--canvas-white);
+            border: none;
+            border-radius: 12px;
+            padding: 0.78rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-signin:hover {
+            background-color: var(--coffee-accent);
+            color: var(--canvas-white);
+            transform: translateY(-1px);
+        }
+
+        .back-menu-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            text-decoration: none;
+        }
+
+        .back-menu-link:hover {
+            color: var(--coffee-accent);
+        }
+
+        @media (max-width: 900.98px) {
+            body {
+                align-items: flex-start;
+            }
+            .login-shell {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                border-radius: 20px;
+            }
+            .brand-panel {
+                padding: 2.25rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-shell">
+    <!-- Left Brand Showcase Panel -->
+    <section class="brand-panel" aria-label="KopeeMeet brand showcase">
+        <div class="watermark-brand" aria-hidden="true">KopeeMeet</div>
+        <div class="brand-panel-content">
+            <div class="coffee-emblem">
+                <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <h1 class="brand-heading">KopeeMeet</h1>
+            <p class="brand-tagline">Where Coffee Meets Connection</p>
+        </div>
+    </section>
+
+    <!-- Right Sign-In Form Panel -->
+    <section class="form-panel" aria-label="Staff sign in">
+        <div class="login-card">
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="login-subtitle">Sign in to manage KopeeMeet</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} py-2 px-3 small rounded-3 mb-3" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert">
+                    {% if form.non_field_errors %}
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    {% else %}
+                        Please enter a valid username and password.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}" novalidate>
+                {% csrf_token %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="id_username" class="field-label">Username</label>
+                    <div class="kopee-input-group">
+                        <span class="kopee-input-icon"><i class="fa-solid fa-user"></i></span>
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            class="kopee-input"
+                            placeholder="Enter staff username"
+                            value="{{ form.username.value|default:'' }}"
+                            autocomplete="username"
+                            autofocus
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_password" class="field-label">Password</label>
+                    <div class="kopee-input-group">
+                        <span class="kopee-input-icon"><i class="fa-solid fa-lock"></i></span>
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            class="kopee-input"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check m-0">
+                        <input type="checkbox" class="form-check-input" id="rememberMeCheck" name="remember_me">
+                        <label class="form-check-label small text-muted" for="rememberMeCheck">Remember me</label>
+                    </div>
+                    <span class="small text-muted" title="Contact an admin or superuser to reset staff passwords.">Need password help?</span>
+                </div>
+
+                <button type="submit" class="btn-signin">Sign In</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'home' %}" class="back-menu-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Menu
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
